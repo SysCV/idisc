@@ -3,6 +3,8 @@
 import argparse
 import json
 import os
+import sys
+from pathlib import Path
 from typing import Any, Dict
 
 import numpy as np
@@ -11,9 +13,13 @@ import torch.cuda as tcuda
 import torch.utils.data.distributed
 from torch.utils.data import DataLoader, SequentialSampler
 
-import idisc.dataloders as custom_dataset
-from idisc.models.idisc import IDisc
-from idisc.utils import (DICT_METRICS_DEPTH, DICT_METRICS_NORMALS,
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
+import idisc.dataloders as custom_dataset  # noqa: E402
+from idisc.models.idisc import IDisc  # noqa: E402
+from idisc.utils import (DICT_METRICS_DEPTH, DICT_METRICS_NORMALS,  # noqa: E402
                          RunningMetric, validate)
 
 

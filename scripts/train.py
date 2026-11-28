@@ -4,8 +4,10 @@ import argparse
 import json
 import os
 import random
+import sys
 import uuid
 from datetime import datetime as dt
+from pathlib import Path
 from time import time
 from typing import Any, Dict
 
@@ -19,9 +21,13 @@ from torch.optim.lr_scheduler import OneCycleLR
 from torch.utils.data import (DataLoader, DistributedSampler, RandomSampler,
                               SequentialSampler)
 
-import idisc.dataloders as custom_dataset
-from idisc.models.idisc import IDisc
-from idisc.utils import (DICT_METRICS_DEPTH, DICT_METRICS_NORMALS,
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
+import idisc.dataloders as custom_dataset  # noqa: E402
+from idisc.models.idisc import IDisc  # noqa: E402
+from idisc.utils import (DICT_METRICS_DEPTH, DICT_METRICS_NORMALS,  # noqa: E402
                          RunningMetric, format_seconds, is_main_process,
                          setup_multi_processes, setup_slurm, validate)
 
